@@ -26,12 +26,7 @@ export default async function handler(req, res) {
   }
   const d = 'M ' + pts.map(p => `${Math.round(p[0])} ${Math.round(p[1])}`).join(' L ');
   parts.push(`<path id="rota" d="${d}" fill="none"/>`);
-  for (let k = 0; k < 6; k++) {
-    const r_ = (5.5 - k * 0.6).toFixed(1);
-    const delay = (k * 0.35).toFixed(2);
-    const cor = k === 0 ? '#8c1230' : (k < 3 ? '#c2183f' : '#ff5c8a');
-    parts.push(`<circle r="${r_}" fill="${cor}"><animateMotion dur="40s" begin="-${delay}s" repeatCount="indefinite"><mpath href="#rota"/></animateMotion></circle>`);
-  }
+  parts.push('<g><path d="M-34 0 Q -20 -4 -10 0 Q 0 4 6 0" stroke="#c2183f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="8" cy="0" r="5" fill="#8c1230"/><circle cx="9.5" cy="-1.8" r="1.1" fill="#ffffff"/><circle cx="9.5" cy="1.8" r="1.1" fill="#ffffff"/><path d="M13 0 L17 0 M17 0 L19 -2 M17 0 L19 2" stroke="#e0456f" stroke-width="1.2" fill="none"/><animateMotion dur="40s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></g>');
   parts.push('</svg>');
   res.setHeader('Content-Type', 'image/svg+xml');
   res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
