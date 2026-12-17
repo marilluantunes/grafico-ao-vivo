@@ -53,9 +53,21 @@ export default async function handler(req, res) {
     rotaCel.push(...p.slice(1));
     restantes.delete(rotaCel[rotaCel.length - 1].join(','));
   }
-  const d = 'M ' + rotaCel.map(p => `${Math.round(10 + p[0] * step + cell / 2)} ${Math.round(24 + p[1] * step + cell / 2)}`).join(' L ');
+  const ptsR = rotaCel.map(p => [10 + p[0] * step + cell / 2, 24 + p[1] * step + cell / 2]);
+  let d = `M ${ptsR[0][0]} ${ptsR[0][1]}`;
+  for (let i = 1; i < ptsR.length - 1; i++) {
+    const mx = (ptsR[i][0] + ptsR[i + 1][0]) / 2, my = (ptsR[i][1] + ptsR[i + 1][1]) / 2;
+    d += ` Q ${ptsR[i][0]} ${ptsR[i][1]} ${mx} ${my}`;
+  }
+  d += ` L ${ptsR[ptsR.length - 1][0]} ${ptsR[ptsR.length - 1][1]}`;
   parts.push(`<path id="rota" d="${d}" fill="none"/>`);
-  parts.push('<g><path d="M-34 0 Q -20 -4 -10 0 Q 0 4 6 0" stroke="#c2183f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="8" cy="0" r="5" fill="#8c1230"/><circle cx="9.5" cy="-1.8" r="1.1" fill="#ffffff"/><circle cx="9.5" cy="1.8" r="1.1" fill="#ffffff"/><path d="M13 0 L17 0 M17 0 L19 -2 M17 0 L19 2" stroke="#e0456f" stroke-width="1.2" fill="none"/><animateMotion dur="120s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></g>');
+  for (let k = 8; k >= 1; k--) {
+    const r_ = (5.6 - k * 0.45).toFixed(2);
+    const atraso = (k * 0.55).toFixed(2);
+    const cor = k <= 2 ? '#c2183f' : (k <= 5 ? '#d6335f' : '#e0456f');
+    parts.push(`<circle r="${r_}" fill="${cor}"><animateMotion dur="120s" begin="-${atraso}s" repeatCount="indefinite"><mpath href="#rota"/></animateMotion></circle>`);
+  }
+  parts.push('<g><circle r="5.8" fill="#8c1230"/><circle cx="2" cy="-2" r="1.2" fill="#ffffff"/><circle cx="2" cy="2" r="1.2" fill="#ffffff"/><circle cx="2.6" cy="-2" r="0.65" fill="#141428"/><circle cx="2.6" cy="2" r="0.65" fill="#141428"/><path d="M5.5 0 L9.5 0 M9.5 0 L11.5 -2 M9.5 0 L11.5 2" stroke="#e0456f" stroke-width="1.2" fill="none"/><animateMotion dur="120s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></g>');
   parts.push('</svg>');
   res.setHeader('Content-Type', 'image/svg+xml');
   res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
