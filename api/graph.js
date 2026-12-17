@@ -61,13 +61,7 @@ export default async function handler(req, res) {
   }
   d += ` L ${ptsR[ptsR.length - 1][0]} ${ptsR[ptsR.length - 1][1]}`;
   parts.push(`<path id="rota" d="${d}" fill="none"/>`);
-  for (let k = 8; k >= 1; k--) {
-    const r_ = (5.6 - k * 0.45).toFixed(2);
-    const atraso = (k * 0.55).toFixed(2);
-    const cor = k <= 2 ? '#c2183f' : (k <= 5 ? '#d6335f' : '#e0456f');
-    parts.push(`<circle r="${r_}" fill="${cor}"><animateMotion dur="120s" begin="-${atraso}s" repeatCount="indefinite"><mpath href="#rota"/></animateMotion></circle>`);
-  }
-  parts.push('<g><circle r="5.8" fill="#8c1230"/><circle cx="2" cy="-2" r="1.2" fill="#ffffff"/><circle cx="2" cy="2" r="1.2" fill="#ffffff"/><circle cx="2.6" cy="-2" r="0.65" fill="#141428"/><circle cx="2.6" cy="2" r="0.65" fill="#141428"/><path d="M5.5 0 L9.5 0 M9.5 0 L11.5 -2 M9.5 0 L11.5 2" stroke="#e0456f" stroke-width="1.2" fill="none"/><animateMotion dur="120s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></g>');
+  parts.push('<g><g><path d="M-2 -5 L-5 -8 M1 -6 L0 -9 M4 -5 L6 -8" stroke="#141428" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-2 5 L-5 8 M1 6 L0 9 M4 5 L6 8" stroke="#141428" stroke-width="1.1" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="0.5s" repeatCount="indefinite"/></g><circle cx="-1" cy="0" r="6.5" fill="#a8122e"/><path d="M-7.5 0 A6.5 6.5 0 0 1 5.5 0 Z" fill="#c2183f"/><line x1="-7.5" y1="0" x2="5.5" y2="0" stroke="#5c0e1e" stroke-width="1.2"/><circle cx="-3.5" cy="-3" r="1.5" fill="#2b0a12"/><circle cx="1" cy="-3.6" r="1.2" fill="#2b0a12"/><circle cx="-3.5" cy="3" r="1.5" fill="#2b0a12"/><circle cx="1" cy="3.6" r="1.2" fill="#2b0a12"/><circle cx="6.5" cy="0" r="3" fill="#141428"/><circle cx="7.5" cy="-1.2" r="0.8" fill="#ffffff"/><circle cx="7.5" cy="1.2" r="0.8" fill="#ffffff"/><path d="M9 -1.5 Q 12 -4 14 -4 M9 1.5 Q 12 4 14 4" stroke="#141428" stroke-width="1" fill="none" stroke-linecap="round"/><animateMotion dur="120s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></g>');
   parts.push('</svg>');
   res.setHeader('Content-Type', 'image/svg+xml');
   res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
